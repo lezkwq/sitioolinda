@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "outputDirectory": "dist",
+  "buildCommand": "npm run build",
+  "headers": [
+    { "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}
