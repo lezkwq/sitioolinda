@@ -143,7 +143,6 @@ function formulario() {
 function trocarFotos(hero) {
   const cenas = hero.dataset.cenas.split(',');
   const mobile = matchMedia('(max-width: 767px)');
-  const botao = hero.querySelector('.hero-controle');
   const camadas = [...hero.querySelectorAll('.hero-camada')];
   const intervalo = 5000;
   const dissolve = 1500;
@@ -151,7 +150,6 @@ function trocarFotos(hero) {
   let atual = 0;
   let ativa = camadas[0];
   let dentroDaTela = true;
-  let emPausa = false;
   let timer;
   let desde;
   let restante = intervalo;
@@ -161,7 +159,7 @@ function trocarFotos(hero) {
   let animacoes = new Set();
 
   function rodando() {
-    return !reduzir.matches && !emPausa && dentroDaTela && !document.hidden;
+    return !reduzir.matches && dentroDaTela && !document.hidden;
   }
 
   function acompanhar(animacao) {
@@ -219,7 +217,6 @@ function trocarFotos(hero) {
   }
 
   function sincronizar() {
-    botao.textContent = reduzir.matches ? 'Próxima foto' : emPausa ? 'Retomar fotos' : 'Pausar fotos';
     if (!rodando()) {
       if (timer) {
         clearTimeout(timer);
@@ -234,8 +231,8 @@ function trocarFotos(hero) {
     agendar();
   }
 
-  async function avancar(manual = false) {
-    if (trocando || (!manual && !rodando())) return;
+  async function avancar() {
+    if (trocando || !rodando()) return;
     trocando = true;
     if (!proxima) preparar();
     const alvo = proxima;
@@ -243,7 +240,7 @@ function trocarFotos(hero) {
     const foto = await alvo.foto;
     trocando = false;
     restante = intervalo;
-    if (pedido !== versao || (!manual && !rodando())) {
+    if (pedido !== versao || !rodando()) {
       agendar();
       return;
     }
@@ -264,29 +261,17 @@ function trocarFotos(hero) {
     ativa = nova;
     atual = alvo.indice;
     proxima = null;
-    if (!reduzir.matches) {
-      zoom(nova);
-      const entrada = acompanhar(nova.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dissolve }));
-      entrada.finished.then(() => {
-        anterior.classList.remove('visivel');
-        anterior.querySelector('img')?.getAnimations().forEach(animacao => animacao.cancel());
-      }, () => anterior.classList.remove('visivel'));
-    } else {
+    zoom(nova);
+    const entrada = acompanhar(nova.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dissolve }));
+    entrada.finished.then(() => {
       anterior.classList.remove('visivel');
-    }
+      anterior.querySelector('img')?.getAnimations().forEach(animacao => animacao.cancel());
+    }, () => anterior.classList.remove('visivel'));
     hero.dataset.cenaAtiva = cenas[atual];
     sincronizar();
   }
 
-  botao.hidden = false;
   hero.dataset.cenaAtiva = cenas[atual];
-  botao.addEventListener('click', () => {
-    if (reduzir.matches) avancar(true);
-    else {
-      emPausa = !emPausa;
-      sincronizar();
-    }
-  });
   reduzir.addEventListener('change', () => {
     if (reduzir.matches) camadas.forEach(camada => camada.getAnimations({ subtree: true }).forEach(animacao => animacao.cancel()));
     else zoom(ativa);

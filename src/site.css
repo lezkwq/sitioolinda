@@ -50,7 +50,7 @@ ul { padding: 0; list-style: none; }
 address { font-style: normal; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid #416a36; outline-offset: 4px; }
-.hero :focus-visible, .rodape :focus-visible, .faixa :focus-visible, .faixa-visita :focus-visible, .varanda-interna :focus-visible, .cabecalho-inicio :focus-visible { outline-color: var(--dourado); }
+.hero :focus-visible, .rodape :focus-visible, .faixa :focus-visible, .varanda-interna :focus-visible, .cabecalho-inicio :focus-visible { outline-color: var(--dourado); }
 .so-leitor { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pular { position: fixed; z-index: 20; inset: 8px auto auto 8px; background: white; padding: .4rem .75rem; transform: translateY(-160%); }
 .pular:focus { transform: none; }
@@ -76,6 +76,7 @@ address { font-style: normal; }
   transition: background-color 250ms, color 250ms;
 }
 .botao:hover { background: var(--musgo); }
+.botao-orcamento { inline-size: min(100%, max(220px, 12.67rem)); min-height: 54px; border-radius: 100px; padding-inline: 2rem; }
 .botao-claro { color: var(--musgo); background: white; }
 .botao-claro:hover { color: var(--musgo); background: var(--creme); }
 
@@ -129,8 +130,7 @@ address { font-style: normal; }
 .hero-texto p { font-size: 13px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
 .hero-texto p span { padding-inline: .13em; }
 .hero h1 { margin-top: clamp(16px, 2.4vw, 40px); font: 400 clamp(62px, 6.2vw, 112px)/1.06 var(--cursiva); text-wrap: balance; }
-.hero .botao { margin-top: clamp(36px, 8.5vw, 128px); min-width: 220px; min-height: 54px; border-radius: 100px; padding-inline: 2rem; }
-.hero-controle { position: absolute; right: clamp(15px, 2.4vw, 46px); bottom: 20px; min-height: 44px; padding: 6px 14px; background: rgb(23 34 22 / .82); color: white; border: 1px solid rgb(255 255 255 / .65); border-radius: 2px; font-size: 14px; }
+.hero .botao-orcamento { margin-top: clamp(36px, 8.5vw, 128px); }
 
 .sobre { padding-bottom: calc(var(--respiro) * .62); }
 .sobre-grade { display: grid; grid-template-columns: minmax(0, .95fr) repeat(2, minmax(0, 1fr)); gap: clamp(26px, 4vw, 60px); align-items: start; }
@@ -199,15 +199,17 @@ address { font-style: normal; }
 .localizacao { min-width: 0; }
 .contato-home h2, .localizacao h2 { margin-bottom: 15px; }
 .contato-home p { max-width: 38ch; margin-bottom: 23px; }
-.link-mapa { display: inline-block; margin-top: 13px; color: var(--oliva); font-weight: 650; }
 .mapa { position: relative; display: grid; place-items: center; overflow: hidden; width: 100%; min-height: 205px; aspect-ratio: 2.65; margin-top: 13px; background: #f0f2ea; text-align: center; }
 .contato-interno .mapa { width: min(100%, 705px); margin-inline: auto; }
 .mapa-convite { padding: 13px; }
 .mapa-convite p, .contato-interno .mapa-convite p { margin: 0 0 10px; }
 .mapa iframe { position: absolute; inset: 0; border: 0; width: 100%; height: 100%; }
-.faixa-visita { background: var(--terra); color: white; }
-.faixa-visita .miolo { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 34px; }
-.faixa-visita h2 { font: 600 clamp(28px, 3vw, 43px)/1.13 var(--serifa); }
+@media (min-width: 1024px) {
+  .contato-home { gap: clamp(36px, 5vw, 80px); padding-block: clamp(40px, 4vw, 60px); }
+  .contato-home h2 { font-size: 50px; }
+  .contato-home > div > p { max-width: none; margin-bottom: 18px; }
+  .contato-home .mapa { min-height: 180px; height: 180px; aspect-ratio: auto; }
+}
 .rodape { color: #f4f3e9; background: var(--musgo); padding-block: clamp(42px, 5vw, 76px) 22px; }
 .rodape-grade { display: grid; grid-template-columns: 1.17fr .8fr 1.25fr .8fr; gap: clamp(16px, 4vw, 55px); }
 .rodape-marca { display: block; align-self: start; margin-top: 9px; }
@@ -314,7 +316,7 @@ dialog.fechando { animation: modal-saida var(--duracao) ease both; }
   .hero-texto { inset: 26% 18px auto; }
   .hero h1 { font-size: clamp(52px, 10.8vw, 76px); max-width: 12ch; margin-inline: auto; }
   .hero-texto p { font-size: 12px; letter-spacing: .16em; }
-  .hero .botao { margin-top: clamp(35px, 8svh, 76px); }
+  .hero .botao-orcamento { margin-top: clamp(35px, 8svh, 76px); }
   .manuscrito { font-size: clamp(39px, 6.6vw, 48px); }
   .sobre-grade, .apresentacao, .varanda-interna, .contato-home { grid-template-columns: minmax(0, 1fr); }
   .sobre-grade { gap: 22px; }
@@ -325,7 +327,6 @@ dialog.fechando { animation: modal-saida var(--duracao) ease both; }
   .galeria-grade { grid-template-columns: 1fr; }
   .galeria-grade a { height: clamp(240px, 68vw, 340px); }
   .contato-home { gap: 38px; }
-  .faixa-visita .miolo { align-items: start; flex-direction: column; gap: 17px; padding-block: 28px; }
   .varanda-interna picture { grid-row: 1; }
   .varanda-interna img { position: static; height: auto; max-height: 520px; object-position: 50% 43%; }
   .instagram div { gap: 7px; }
@@ -342,7 +343,8 @@ dialog.fechando { animation: modal-saida var(--duracao) ease both; }
   .hero { min-height: 360px; height: 100svh; }
   .hero-texto { inset-block-start: 25%; }
   .hero h1 { max-width: none; font-size: clamp(54px, 9vw, 80px); margin-top: 8px; }
-  .hero .botao { margin-top: 24px; min-height: 48px; }
+  .botao-orcamento { min-height: 48px; }
+  .hero .botao-orcamento { margin-top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

@@ -9,7 +9,12 @@ const visita = linkWhatsApp(mensagemVisita);
 
 const esc = (text) => String(text).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const link = (url, texto, classes = '') => `<a href="${esc(url)}" class="${classes}" ${externo}>${texto}</a>`;
-const pedir = (texto) => `<a class="botao" data-orcamento href="${direto}" ${externo}>${texto}</a>`;
+function pedir(texto, destaque = false) {
+  if (destaque) {
+    return `<button type="button" class="botao botao-orcamento" data-orcamento aria-haspopup="dialog" aria-controls="orcamento">${texto}</button>`;
+  }
+  return `<a class="botao" data-orcamento href="${direto}" ${externo}>${texto}</a>`;
+}
 const telefoneWhatsApp = () => link(direto, site.telefone);
 const logo = (claro = false) => `<img class="marca-completa" src="${marca}/logo${claro ? '-clara' : ''}.png" alt="${nomeDaMarca}" width="858" height="393">`;
 const linksNav = (atual) => destinos.map(([titulo, href]) => `<li><a href="${href}"${href === atual ? ' aria-current="page"' : ''}>${titulo}</a></li>`).join('');
@@ -76,9 +81,8 @@ function abertura() {
     <div class="hero-texto">
       <p>Sítio Olinda <span aria-hidden="true">•</span> Benevides, PA</p>
       <h1 id="titulo">Portão fecha <wbr>e a vida pausa!</h1>
-      ${pedir('Consultar uma data')}
+      ${pedir('Consultar uma data', true)}
     </div>
-    <button type="button" class="hero-controle" hidden>Pausar fotos</button>
   </section>`;
 }
 
@@ -154,7 +158,6 @@ function localizacao(incluirTelefone = false) {
         <button type="button" class="botao" data-carregar-mapa>Carregar mapa do Google</button>
       </div>
     </div>
-    ${link(site.maps, 'Ver o Sítio Olinda no Google Maps', 'link-mapa')}
     ${incluirTelefone ? `<p><a href="${site.ligacao}">Ligar ${site.telefone}</a></p>` : ''}
   </div>`;
 }
@@ -176,14 +179,10 @@ function inicio() {
   ${depoimentos()}
   <section class="bloco miolo contato-home" aria-labelledby="contato-titulo">
     <div><h2 class="manuscrito" id="contato-titulo">Entre em contato</h2>
-      <p>Já sabe o dia da festa? Se ainda estiver escolhendo, pode falar com a gente mesmo assim.</p>${pedir('Pedir orçamento')}
+      <p>Já sabe o dia da festa? Se ainda estiver escolhendo, pode falar com a gente mesmo assim.</p>${pedir('Pedir orçamento', true)}
     </div>
     ${localizacao()}
-  </section>
-  <section class="faixa-visita"><div class="miolo">
-    <h2>Quer conhecer o espaço de perto?</h2>
-    ${link(visita, 'Combinar uma visita', 'botao botao-claro')}
-  </div></section>`;
+  </section>`;
 }
 
 function conheca() {
