@@ -152,11 +152,9 @@ function localizacao(incluirTelefone = false) {
   return `<div class="localizacao">
     <h2 class="manuscrito">Como chegar</h2>
     <address>${link(site.maps, site.endereco)}</address>
-    <div class="mapa" data-mapa="${esc(site.mapaIncorporado)}" hidden>
-      <div class="mapa-convite">
-        <p>Ao carregar, seu navegador se conecta ao Google Maps.</p>
-        <button type="button" class="botao" data-carregar-mapa>Carregar mapa do Google</button>
-      </div>
+    <div class="mapa">
+      <iframe title="Localização do Sítio Olinda no Google Maps" src="${esc(site.mapaIncorporado)}"
+        loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
     ${incluirTelefone ? `<p><a href="${site.ligacao}">Ligar ${site.telefone}</a></p>` : ''}
   </div>`;
@@ -243,7 +241,7 @@ function privacidade() {
     <h2>Ao abrir o WhatsApp</h2>
     <p>Quando você escolhe continuar, os dados preenchidos passam a fazer parte do link que abre o WhatsApp. Esse serviço pode receber o conteúdo do link antes de você enviar a mensagem. O link também pode ficar no histórico do navegador. Você pode revisar, editar ou desistir do envio. Nossa equipe recebe a mensagem quando você a envia e usa as informações para responder à sua solicitação.</p>
     <h2>Mapa e redes sociais</h2>
-    <p>O mapa só é carregado quando você pede. Ao carregar o mapa ou abrir links para Google Maps, Instagram ou WhatsApp, seu navegador se conecta ao respectivo serviço. Essas plataformas seguem suas próprias políticas de privacidade e podem usar cookies. O site não usa cookies próprios de publicidade.</p>
+    <p>Seu navegador carrega o mapa do Google automaticamente ao se aproximar da seção “Como chegar”. Ao abrir links para Google Maps, Instagram ou WhatsApp, seu navegador se conecta ao respectivo serviço. Essas plataformas seguem suas próprias políticas de privacidade e podem usar cookies. O site não usa cookies próprios de publicidade.</p>
     <h2>Por quanto tempo os dados ficam disponíveis</h2>
     <p>Ao recarregar a página, o formulário deixa de manter os valores na memória do site. A conservação de mensagens e registros de atendimento depende da finalidade da conversa, de uma eventual contratação e de obrigações legais aplicáveis. Os serviços externos têm critérios próprios de conservação.</p>
     <h2>Seus direitos</h2>

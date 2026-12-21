@@ -502,26 +502,9 @@ function perguntas() {
   }));
 }
 
-function mapas() {
-  document.querySelectorAll('[data-mapa]').forEach(mapa => {
-    const botao = mapa.querySelector('[data-carregar-mapa]');
-    mapa.hidden = false;
-    botao.addEventListener('click', () => {
-      const quadro = document.createElement('iframe');
-      quadro.title = 'Localização do Sítio Olinda no Google Maps';
-      quadro.referrerPolicy = 'strict-origin-when-cross-origin';
-      quadro.src = mapa.dataset.mapa;
-      quadro.allowFullscreen = true;
-      mapa.replaceChildren(quadro);
-      quadro.focus();
-    }, { once: true });
-  });
-}
-
 menu();
 formulario();
 perguntas();
-mapas();
 document.querySelector('[data-ano]').textContent = new Date().getFullYear();
 const hero = document.querySelector('.hero');
 if (hero) {

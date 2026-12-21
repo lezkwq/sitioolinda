@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
-import { ambientes, cenas, eventos, fotos, galeria, rotas } from '../src/site.mjs';
+import { ambientes, cenas, eventos, fotos, galeria, rotas, site } from '../src/site.mjs';
 import { render } from '../src/paginas.mjs';
 import { dataISO, errosDoPedido, hojeEmBelem, linkWhatsApp, mensagemDireta, mensagemOrcamento, mensagemVisita } from '../src/orcamento.mjs';
 
@@ -76,5 +76,16 @@ test('As quatro rotas têm HTML semântico e metadados próprios para prévia', 
     assert.ok(html.includes(`https://sitioolinda.vercel.app${rota.caminho}`));
     assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
     assert.ok(!html.includes('data:image/'));
+  }
+});
+
+test('As páginas com localização incluem o mapa oficial com carregamento adiado', () => {
+  for (const rota of rotas.filter(({ pagina }) => pagina === 'inicio' || pagina === 'contato')) {
+    const html = render(rota);
+    const mapas = html.match(/<iframe\b[^>]+>/g) ?? [];
+    assert.equal(mapas.length, 1, rota.caminho);
+    assert.ok(mapas[0].includes(`src="${site.mapaIncorporado.replaceAll('&', '&amp;')}"`));
+    assert.match(mapas[0], /\bloading="lazy"/);
+    assert.doesNotMatch(html, /data-carregar-mapa|Carregar mapa do Google/);
   }
 });
