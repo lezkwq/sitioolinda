@@ -12,6 +12,7 @@ const arquivos = [
   ...cenas.flatMap(nome => ['desktop', 'mobile'].map(variante => `images/hero/${nome}-${variante}.jpg`)),
   ...['logo', 'logo-clara', 'ornamento', 'ornamento-claro', 'og', 'favicon-16', 'favicon-32', 'favicon-48', 'favicon-180']
     .map(nome => `images/identidade/${nome}.png`),
+  ...[16, 32, 48].map(size => `images/identidade/favicon-${size}-claro.png`),
   ...['sacramento', 'cormorant', 'source-sans-3'].map(nome => `fonts/${nome}.woff2`),
 ];
 

@@ -302,6 +302,7 @@ export function render({ caminho, pagina, titulo, descricao }) {
   <meta name="theme-color" content="#293c2a">
   <link rel="canonical" href="${url}">
   ${[16, 32, 48].map(size => `<link rel="icon" type="image/png" sizes="${size}x${size}" href="${marca}/favicon-${size}.png">`).join('\n  ')}
+  ${[16, 32, 48].map(size => `<link rel="icon" type="image/png" media="(prefers-color-scheme: dark)" sizes="${size}x${size}" href="${marca}/favicon-${size}-claro.png">`).join('\n  ')}
   <link rel="apple-touch-icon" href="${marca}/favicon-180.png">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
